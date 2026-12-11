@@ -1,0 +1,16 @@
+modLoader="javafml"
+loaderVersion="[36,)"
+license="MIT"
+
+[[mods]]
+modId="ikgun"
+version="1.0.0"
+displayName="IK Gun"
+description='''Weapons, armor sets, nuclear bombs, and controllable soldiers for IK Gun.'''
+
+[[dependencies.ikgun]]
+    modId="forge"
+    mandatory=true
+    versionRange="[36,)"
+    ordering="NONE"
+    side="BOTH"
