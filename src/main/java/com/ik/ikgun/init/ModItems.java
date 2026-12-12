@@ -5,12 +5,18 @@ import com.ik.ikgun.item.FirearmItem;
 import com.ik.ikgun.item.GunArmorMaterial;
 import net.minecraft.inventory.EquipmentSlotType;
 import net.minecraft.item.*;
+import net.minecraftforge.common.ForgeSpawnEggItem;
+import net.minecraftforge.event.RegistryEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.RegistryObject;
+import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 
+@Mod.EventBusSubscriber(modid = IKGunMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public class ModItems {
-    public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, IKGunMod.MOD_ID);
+    public static final DeferredRegister<Item> ITEMS =
+            DeferredRegister.create(ForgeRegistries.ITEMS, IKGunMod.MOD_ID);
 
     // Оружие
     public static final RegistryObject<Item> ASSAULT_RIFLE = ITEMS.register("assault_rifle",
@@ -64,7 +70,12 @@ public class ModItems {
     public static final RegistryObject<Item> NEUTRON_BOMB_ITEM = ITEMS.register("neutron_bomb",
             () -> new BlockItem(ModBlocks.NEUTRON_BOMB.get(), new Item.Properties().tab(ItemGroup.TAB_COMBAT)));
 
-    // Яйцо призыва солдата
-    public static final RegistryObject<Item> SOLDIER_SPAWN_EGG = ITEMS.register("soldier_spawn_egg",
-            () -> new SpawnEggItem(ModEntities.SOLDIER.get(), 0x2F4222, 0x141414, new Item.Properties().tab(ItemGroup.TAB_MISC)));
+    @SubscribeEvent
+    public static void onRegisterItems(final RegistryEvent.Register<Item> event) {
+        event.getRegistry().register(
+                new ForgeSpawnEggItem(ModEntities.SOLDIER, 0x2F4222, 0x141414,
+                        new Item.Properties().tab(ItemGroup.TAB_MISC))
+                        .setRegistryName(IKGunMod.MOD_ID, "soldier_spawn_egg")
+        );
+    }
 }
